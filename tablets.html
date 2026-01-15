@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Tablets | Hussain Mobile Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --vip-gold: #ffd700;
+            --vip-purple: #8a2be2;
+            --vip-dark: #1a1a2e;
+            --vip-light: #f8f9fa;
+            --vip-accent: #e63946;
+            --vip-blue: #4361ee;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* VIP Navbar Styles */
+        .navbar {
+            background-color: var(--vip-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 5%;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            color: var(--vip-gold);
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: var(--vip-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover {
+            color: var(--vip-gold);
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .active {
+            color: var(--vip-gold);
+        }
+
+        .vip-badge {
+            background-color: var(--vip-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+            vertical-align: super;
+        }
+
+        .cart-container {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--vip-accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--vip-dark) 0%, var(--vip-purple) 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin: 0 auto 40px;
+            max-width: 1200px;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .filter-title {
+            color: var(--vip-dark);
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-title i {
+            color: var(--vip-gold);
+            margin-right: 10px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: var(--vip-purple);
+            color: white;
+        }
+
+        .filter-btn.active {
+            background-color: var(--vip-dark);
+            color: white;
+        }
+
+        .sort-select {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+            font-weight: 600;
+            color: var(--vip-dark);
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* Tablets Grid */
+        .tablet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .tablet-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tablet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tablet-img-container {
+            height: 280px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tablet-img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .tablet-card:hover .tablet-img {
+            transform: scale(1.05);
+        }
+
+        .tablet-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--vip-accent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .vip-exclusive {
+            background-color: var(--vip-gold);
+            color: var(--vip-dark);
+        }
+
+        .tablet-info {
+            padding: 25px;
+        }
+
+        .tablet-brand {
+            color: var(--vip-purple);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .tablet-name {
+            color: var(--vip-dark);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .tablet-price {
+            color: var(--vip-dark);
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .tablet-price .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .tablet-specs {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .tablet-specs li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tablet-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #666;
+        }
+
+        .spec-value {
+            color: var(--vip-dark);
+            font-weight: 600;
+        }
+
+        .tablet-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--vip-dark);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary i {
+            margin-right: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--vip-purple);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--vip-dark);
+            border: 2px solid var(--vip-dark);
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-secondary i {
+            margin-right: 8px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--vip-dark);
+            color: white;
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            color: var(--vip-dark);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title i {
+            color: var(--vip-gold);
+            margin-right: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--vip-purple);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--vip-dark);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 60px;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .use-case {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .use-case-icon {
+            background-color: var(--vip-gold);
+            color: var(--vip-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .use-case-content h3 {
+            color: var(--vip-dark);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .use-case-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--vip-dark);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--vip-gold);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--vip-purple);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--vip-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--vip-purple);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--vip-dark);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.2);
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+                width: 100%;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tablet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .features-section, .use-cases {
+                padding: 30px 20px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-group {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .tablet-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+                gap: 20px;
+            }
+            
+            .tablet-img-container {
+                height: 250px;
+            }
+            
+            .tablet-actions {
+                flex-direction: column;
+            }
+            
+            .features-grid, .use-cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.7rem;
+            }
+            
+            .page-header {
+                padding: 60px 20px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 15px 30px;
+            }
+            
+            .tablet-img-container {
+                height: 220px;
+            }
+            
+            .use-case {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- VIP Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                Hussain<span>Mobile</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="phones.html" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i> Phones
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tablets.html" class="nav-link active">
+                        <i class="fas fa-tablet-alt"></i> Tablets
+                        <span class="vip-badge">NEW</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="accessories.html" class="nav-link">
+                        <i class="fas fa-headphones"></i> Accessories
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="deal.html" class="nav-link">
+                        <i class="fas fa-gem"></i> Deals
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="accounts.html" class="nav-link">
+                        <i class="fas fa-user"></i> Account
+                    </a>
+                </li>
+                <li class="nav-item cart-container">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="cart-count">3</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Premium Tablets Collection</h1>
+        <p>Discover our exclusive range of high-performance tablets for work, creativity, and entertainment. Experience premium computing on the go.</p>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-title">
+                <i class="fas fa-filter"></i> Filter & Sort
+            </div>
+            
+            <div class="filter-group">
+                <button class="filter-btn active">All Tablets</button>
+                <button class="filter-btn">iPad</button>
+                <button class="filter-btn">Samsung</button>
+                <button class="filter-btn">Microsoft</button>
+                <button class="filter-btn">Amazon</button>
+                <button class="filter-btn">Lenovo</button>
+            </div>
+            
+            <select class="sort-select">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="screen-size">Screen Size</option>
+                <option value="storage">Storage Capacity</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tablet Grid -->
+        <div class="tablet-grid">
+            <!-- Tablet Card 1 -->
+            <div class="tablet-card">
+                <div class="tablet-badge vip-exclusive">VIP Exclusive</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="iPad Pro 12.9" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Apple</div>
+                    <h3 class="tablet-name">iPad Pro 12.9" (M2 Chip)</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$1,199</span>
+                        $1,099
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">12.9" Liquid Retina XDR</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Apple M2</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">256GB</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">8GB</span></li>
+                        <li><span class="spec-label">Battery:</span> <span class="spec-value">Up to 10 hours</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Card 2 -->
+            <div class="tablet-card">
+                <div class="tablet-badge">Best Seller</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Samsung Galaxy Tab S8 Ultra" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Samsung</div>
+                    <h3 class="tablet-name">Galaxy Tab S8 Ultra</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$1,149</span>
+                        $999
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">14.6" Super AMOLED</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Snapdragon 8 Gen 1</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">256GB</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">12GB</span></li>
+                        <li><span class="spec-label">S Pen:</span> <span class="spec-value">Included</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Card 3 -->
+            <div class="tablet-card">
+                <div class="tablet-badge">New Arrival</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1623126908029-58cb08a2b272?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Microsoft Surface Pro 9" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Microsoft</div>
+                    <h3 class="tablet-name">Surface Pro 9</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$1,299</span>
+                        $1,149
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">13" PixelSense</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Intel Core i7</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">512GB SSD</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">16GB</span></li>
+                        <li><span class="spec-label">OS:</span> <span class="spec-value">Windows 11</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Card 4 -->
+            <div class="tablet-card">
+                <div class="tablet-badge">Limited Offer</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1032&q=80" alt="iPad Air 5" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Apple</div>
+                    <h3 class="tablet-name">iPad Air 5 (M1 Chip)</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$749</span>
+                        $649
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">10.9" Liquid Retina</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Apple M1</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">256GB</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">8GB</span></li>
+                        <li><span class="spec-label">Camera:</span> <span class="spec-value">12MP Rear</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Card 5 -->
+            <div class="tablet-card">
+                <div class="tablet-badge vip-exclusive">VIP Exclusive</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1546054451-2a64e20ab0aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Samsung Galaxy Tab S7 FE" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Samsung</div>
+                    <h3 class="tablet-name">Galaxy Tab S7 FE</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$599</span>
+                        $499
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">12.4" TFT</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Snapdragon 778G</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">128GB</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">6GB</span></li>
+                        <li><span class="spec-label">S Pen:</span> <span class="spec-value">Included</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Card 6 -->
+            <div class="tablet-card">
+                <div class="tablet-badge">Student Favorite</div>
+                <div class="tablet-img-container">
+                    <img src="https://images.unsplash.com/photo-1589739900243-4b56b6b0d824?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1031&q=80" alt="Lenovo Tab P12 Pro" class="tablet-img">
+                </div>
+                <div class="tablet-info">
+                    <div class="tablet-brand">Lenovo</div>
+                    <h3 class="tablet-name">Tab P12 Pro</h3>
+                    <div class="tablet-price">
+                        <span class="old-price">$899</span>
+                        $749
+                    </div>
+                    <ul class="tablet-specs">
+                        <li><span class="spec-label">Display:</span> <span class="spec-value">12.6" OLED</span></li>
+                        <li><span class="spec-label">Processor:</span> <span class="spec-value">Snapdragon 870</span></li>
+                        <li><span class="spec-label">Storage:</span> <span class="spec-value">256GB</span></li>
+                        <li><span class="spec-label">RAM:</span> <span class="spec-value">8GB</span></li>
+                        <li><span class="spec-label">Battery:</span> <span class="spec-value">10200 mAh</span></li>
+                    </ul>
+                    <div class="tablet-actions">
+                        <button class="btn-primary"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Why Choose Our Tablets?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Powerful Performance</h3>
+                    <p>Latest processors and ample RAM for seamless multitasking, gaming, and productivity tasks.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Stunning Displays</h3>
+                    <p>High-resolution screens with vibrant colors and excellent brightness for media consumption.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>All-Day Battery</h3>
+                    <p>Long-lasting battery life that keeps you productive and entertained throughout the day.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>VIP Warranty</h3>
+                    <p>Extended warranty and premium support services for complete peace of mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="use-cases">
+            <h2 class="section-title"><i class="fas fa-laptop"></i> Perfect For Every Need</h2>
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <div class="use-case-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="use-case-content">
+                        <h3>Professional Work</h3>
+                        <p>Powerful tablets with keyboard support for productivity, presentations, and business applications.</p>
+                    </div>
+                </div>
+                
+                <div class="use-case">
+                    <div class="use-case-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="use-case-content">
+                        <h3>Creative Design</h3>
+                        <p>High-precision stylus support and color-accurate displays for artists and designers.</p>
+                    </div>
+                </div>
+                
+                <div class="use-case">
+                    <div class="use-case-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="use-case-content">
+                        <h3>Education & Learning</h3>
+                        <p>Educational apps, note-taking capabilities, and durable designs for students.</p>
+                    </div>
+                </div>
+                
+                <div class="use-case">
+                    <div class="use-case-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="use-case-content">
+                        <h3>Entertainment</h3>
+                        <p>Large, vibrant displays and powerful speakers for movies, games, and streaming.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Hussain Mobile Shop</h3>
+                <p>Your premier destination for the latest tablets and mobile devices with exclusive VIP benefits and premium service.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="phones.html">Phones</a></li>
+                    <li><a href="tablets.html">Tablets</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="deals.html">VIP Deals</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 VIP Street, Luxury City</li>
+                    <li><i class="fas fa-phone"></i> +1 (888) HUS-MOBILE</li>
+                    <li><i class="fas fa-envelope"></i> info@hussainmobileshop.com</li>
+                    <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 9PM</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Hussain Mobile Shop. All rights reserved. | Premium mobile experience since 2015</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Change hamburger icon
+            const icon = hamburger.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            hamburger.querySelector('i').classList.remove('fa-times');
+            hamburger.querySelector('i').classList.add('fa-bars');
+        }));
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Filter tablet cards by brand
+                const brand = this.textContent;
+                const tabletCards = document.querySelectorAll('.tablet-card');
+                
+                tabletCards.forEach(card => {
+                    const tabletBrand = card.querySelector('.tablet-brand').textContent;
+                    
+                    if (brand === 'All Tablets' || brand === 'iPad' && tabletBrand === 'Apple' || brand === tabletBrand) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                console.log(`Filter by: ${brand}`);
+            });
+        });
+
+        // Sort functionality
+        document.querySelector('.sort-select').addEventListener('change', function() {
+            const sortValue = this.value;
+            console.log(`Sort by: ${sortValue}`);
+            
+            // Show sorting confirmation
+            const sortMessages = {
+                'featured': 'Showing featured tablets',
+                'price-low': 'Sorting by price: Low to High',
+                'price-high': 'Sorting by price: High to Low',
+                'screen-size': 'Sorting by screen size',
+                'storage': 'Sorting by storage capacity'
+            };
+            
+            alert(sortMessages[sortValue] || 'Sorting applied');
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                const tabletCard = this.closest('.tablet-card');
+                const tabletName = tabletCard.querySelector('.tablet-name').textContent;
+                const tabletPrice = tabletCard.querySelector('.tablet-price').textContent;
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Visual feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Added!';
+                this.style.backgroundColor = 'var(--vip-purple)';
+                
+                // Add animation effect
+                this.classList.add('pulse');
+                setTimeout(() => {
+                    this.classList.remove('pulse');
+                }, 500);
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.backgroundColor = '';
+                }, 1500);
+                
+                console.log(`Added ${tabletName} to cart for ${tabletPrice}`);
+                alert(`Added ${tabletName} to your cart!`);
+            });
+        });
+
+        // Details button functionality
+        document.querySelectorAll('.btn-secondary').forEach(button => {
+            button.addEventListener('click', function() {
+                const tabletCard = this.closest('.tablet-card');
+                const tabletName = tabletCard.querySelector('.tablet-name').textContent;
+                const tabletPrice = tabletCard.querySelector('.tablet-price').textContent;
+                const tabletBrand = tabletCard.querySelector('.tablet-brand').textContent;
+                
+                // Show detailed information
+                const specs = [];
+                tabletCard.querySelectorAll('.tablet-specs li').forEach(item => {
+                    specs.push(item.textContent);
+                });
+                
+                alert(`Product Details:\n\nBrand: ${tabletBrand}\nName: ${tabletName}\nPrice: ${tabletPrice}\n\nSpecifications:\n${specs.join('\n')}`);
+            });
+        });
+
+        // Add CSS for pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            .pulse {
+                animation: pulse 0.5s ease-in-out;
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
